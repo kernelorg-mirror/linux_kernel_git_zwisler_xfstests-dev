@@ -56,38 +56,50 @@ t_mmap_dio_dax()
 {
 	# both dax
 	# with O_DIRECT first
+	echo "dio both dax" >> /sys/kernel/debug/tracing/trace_marker
 	src/t_mmap_dio $SCRATCH_MNT/tf_{s,d} $1 "dio both dax"
 	# again with buffered IO
-	src/t_mmap_dio -b $SCRATCH_MNT/tf_{s,d} \
-		$1 "buffered both dax"
+#	echo "buffered both dax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio -b $SCRATCH_MNT/tf_{s,d} \
+#		$1 "buffered both dax"
 
 	# from non dax to dax
-	src/t_mmap_dio $TEST_DIR/tf_s \
-		$SCRATCH_MNT/tf_d $1 "dio nondax to dax"
-	src/t_mmap_dio -b $TEST_DIR/tf_s \
-		$SCRATCH_MNT/tf_d $1 "buffered nondax to dax"
-
-	# from dax to non dax
-	src/t_mmap_dio $SCRATCH_MNT/tf_s \
-		$TEST_DIR/tf_d $1 "dio dax to nondax"
-	src/t_mmap_dio -b $SCRATCH_MNT/tf_s \
-		$TEST_DIR/tf_d $1 "buffered dax to nondax"
-
-	# both non dax
-	src/t_mmap_dio $TEST_DIR/tf_{s,d} $1 "dio both nondax"
-	src/t_mmap_dio -b $TEST_DIR/tf_{s,d} \
-		$1 "buffered both nondax"
+#	echo "dio nondax to dax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio $TEST_DIR/tf_s \
+#		$SCRATCH_MNT/tf_d $1 "dio nondax to dax"
+#	echo "buffered nondax to dax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio -b $TEST_DIR/tf_s \
+#		$SCRATCH_MNT/tf_d $1 "buffered nondax to dax"
+#
+#	# from dax to non dax
+#	echo "dio dax to nondax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio $SCRATCH_MNT/tf_s \
+#		$TEST_DIR/tf_d $1 "dio dax to nondax"
+#	echo "buffered dax to nondax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio -b $SCRATCH_MNT/tf_s \
+#		$TEST_DIR/tf_d $1 "buffered dax to nondax"
+#
+#	# both non dax
+#	echo "dio both nondax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio $TEST_DIR/tf_{s,d} $1 "dio both nondax"
+#	echo "buffered both nondax" >> /sys/kernel/debug/tracing/trace_marker
+#	src/t_mmap_dio -b $TEST_DIR/tf_{s,d} \
+#		$1 "buffered both nondax"
 }
 
 do_tests()
 {
 	# less than page size
-	t_mmap_dio_dax 1024
+#	echo "1k testing" >> /sys/kernel/debug/tracing/trace_marker
+#	t_mmap_dio_dax 1024
 	# page size
-	t_mmap_dio_dax `src/feature -s`
+#	echo "4k testing" >> /sys/kernel/debug/tracing/trace_marker
+#	t_mmap_dio_dax `src/feature -s`
 	# bigger sizes, for PMD faults
-	t_mmap_dio_dax $((16 * 1024 * 1024))
-	t_mmap_dio_dax $((64 * 1024 * 1024))
+	echo "2M testing" >> /sys/kernel/debug/tracing/trace_marker
+	t_mmap_dio_dax $((2 * 1024 * 1024))
+#	echo "64M testing" >> /sys/kernel/debug/tracing/trace_marker
+#	t_mmap_dio_dax $((64 * 1024 * 1024))
 }
 
 # make fs 2Mb aligned for PMD fault testing
